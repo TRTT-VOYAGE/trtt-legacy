@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TRTT Heart Tree ❤️ Roksana</title>
 <style>
@@ -11,7 +12,7 @@ canvas{display:block;width:100vw;height:100vh}
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
+<canvas id="c" role="button" tabindex="0" aria-label="Restart the animated Heart Tree"></canvas>
 <div id="tap">🌸 Tap to Bloom 🌸 Roksana → Taifa ❤️ Tasrif 🇮🇹🇧🇩</div>
 <script>
 const C=document.getElementById('c'),X=C.getContext('2d');let W,H;
@@ -49,6 +50,7 @@ X.fillStyle='#8ac6ff';X.fillText('Tasrif',W*0.75,H*0.42);
 function loop(){let a=false;B.forEach(b=>{if(!b.step())a=true});draw();if(a||blooms.length>0)requestAnimationFrame(loop)}
 loop();
 C.onclick=()=>{init();loop()};
+C.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();init();loop()}};
 </script>
 </body>
 </html>
